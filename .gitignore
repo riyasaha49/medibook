@@ -1,0 +1,9 @@
+# dependencies
+node_modules/
+
+# firebase
+.firebase/
+
+# local
+.DS_Store
+.env

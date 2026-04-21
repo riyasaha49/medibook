@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBook Admin Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/index.html" class="logo"><i class="fas fa-heart-pulse"></i> MediBook</a>
+      <div class="nav-actions">
+        <span class="badge"><i class="fa-solid fa-user-shield"></i> Admin</span>
+        <button id="logoutBtn" class="btn btn-outline"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="grid grid-2">
+        <!-- Add Doctor -->
+        <section class="card panel">
+          <h3><i class="fa-solid fa-user-doctor"></i> Add Doctor</h3>
+          <p class="sub">Create a doctor profile and assign a category.</p>
+
+          <form id="addDoctorForm">
+            <div class="grid grid-2">
+              <div>
+                <label>Doctor Name</label>
+                <input id="docName" class="input" type="text" placeholder="Ex. Dr. Sarah Johnson" required />
+              </div>
+              <div>
+                <label>Category / Specialization</label>
+                <input id="docCategory" class="input" type="text" placeholder="Ex. Cardiology" required />
+              </div>
+            </div>
+
+            <div style="margin-top: 12px;">
+              <label>Profile Picture URL (optional)</label>
+              <input id="docPhotoUrl" class="input" type="text" placeholder="Paste image URL (https://...)" />
+              <div class="muted small" style="margin-top:6px;">
+                To keep everything free (no Firebase Storage), paste an external image URL or leave blank for the default avatar.
+              </div>
+            </div>
+
+            <div style="margin-top: 12px;">
+              <label>Clinic / Location (optional)</label>
+              <input id="docLocation" class="input" type="text" placeholder="Ex. 123 Healthcare Ave, NY" />
+            </div>
+
+            <details style="margin-top: 14px;">
+              <summary class="muted" style="cursor:pointer; font-weight:800;">More doctor details (optional)</summary>
+              <div style="margin-top: 12px;">
+                <div class="grid grid-2">
+                  <div>
+                    <label>Qualification</label>
+                    <input id="docQualification" class="input" type="text" placeholder="Ex. MBBS" />
+                  </div>
+                  <div>
+                    <label>University / Medical College</label>
+                    <input id="docUniversity" class="input" type="text" placeholder="Ex. Dhaka Medical College" />
+                  </div>
+                </div>
+
+                <div class="grid grid-2" style="margin-top: 12px;">
+                  <div>
+                    <label>Special Degrees</label>
+                    <input id="docDegrees" class="input" type="text" placeholder="Ex. FCPS, MD, MRCP" />
+                  </div>
+                  <div>
+                    <label>Years of Experience</label>
+                    <input id="docExperienceYears" class="input" type="number" min="0" placeholder="Ex. 8" />
+                  </div>
+                </div>
+
+                <div class="grid grid-2" style="margin-top: 12px;">
+                  <div>
+                    <label>BMDC / License No.</label>
+                    <input id="docLicense" class="input" type="text" placeholder="Optional" />
+                  </div>
+                  <div>
+                    <label>Consultation Fee</label>
+                    <input id="docFee" class="input" type="text" placeholder="Ex. ৳800" />
+                  </div>
+                </div>
+
+                <div style="margin-top: 12px;">
+                  <label>Chamber / Clinic Address</label>
+                  <input id="docChamber" class="input" type="text" placeholder="Optional" />
+                </div>
+
+                <div class="grid grid-2" style="margin-top: 12px;">
+                  <div>
+                    <label>Languages (comma separated)</label>
+                    <input id="docLanguages" class="input" type="text" placeholder="Ex. Bangla, English" />
+                  </div>
+                  <div>
+                    <label>Services / Tags (comma separated)</label>
+                    <input id="docServices" class="input" type="text" placeholder="Ex. Diabetes, BP, Asthma" />
+                  </div>
+                </div>
+
+                <div style="margin-top: 12px;">
+                  <label>About (short bio)</label>
+                  <textarea id="docBio" class="input" rows="3" maxlength="600" placeholder="Optional"></textarea>
+                  <div class="muted small">Max 600 characters.</div>
+                </div>
+              </div>
+            </details>
+
+            <div class="form-actions" style="margin-top: 14px;">
+              <button id="addDoctorBtn" class="btn btn-primary" type="submit">
+                <i class="fa-solid fa-circle-plus"></i> Add Doctor
+              </button>
+              <span class="muted small">If no photo URL is provided, a default avatar is used.</span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Doctor List -->
+        <section class="card panel">
+          <h3><i class="fa-solid fa-list"></i> Doctors</h3>
+          <p class="sub">Assign categories or delete doctors. Appointments remain as records.</p>
+
+          <div style="overflow:auto;">
+            <table class="table" id="doctorsTable">
+              <thead>
+                <tr>
+                  <th>Doctor</th>
+                  <th>Category</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="doctorsTbody">
+                <tr><td colspan="3" class="muted">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="card panel" style="margin-top: 20px;">
+        <h3><i class="fa-solid fa-calendar-check"></i> Appointments</h3>
+        <p class="sub">All booked appointments (most recent first).</p>
+
+        <div style="overflow:auto;">
+          <table class="table" id="apptsTable">
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Preferred Time</th>
+                <th>Description</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="apptsTbody">
+              <tr><td colspan="6" class="muted">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/admin-dashboard.js"></script>
+</body>
+</html>

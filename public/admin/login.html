@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBook Admin Login</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/index.html" class="logo"><i class="fas fa-heart-pulse"></i> MediBook</a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="/index.html"><i class="fa-solid fa-house"></i> Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="auth-wrapper">
+      <section class="brand-panel">
+        <h1>Admin <span>Panel</span></h1>
+        <p>Manage doctors, categories, and appointments.</p>
+        <div class="card panel">
+          <div class="kv">
+            <div class="kv-row"><span>Default Login </span><span>admin / admin</span></div>
+            <div class="kv-row"><span>Backend</span><span>Firebase (Firestore + Storage)</span></div>
+            <div class="kv-row"><span>Slot Duration </span><span>30 minutes</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card auth-card">
+        <h2>Sign in</h2>
+        <p class="muted small">Use your admin credentials to continue.</p>
+
+        <form id="adminLoginForm">
+          <div class="form-row">
+            <label for="username">Login ID</label>
+            <input id="username" class="input" type="text" placeholder="admin" required />
+          </div>
+          <div class="form-row">
+            <label for="password">Password</label>
+            <input id="password" class="input" type="password" placeholder="••••••••" required />
+          </div>
+          <div class="form-actions">
+            <button id="loginBtn" class="btn btn-primary" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+            <a class="link" href="/index.html">Back to site</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/admin-login.js"></script>
+</body>
+</html>

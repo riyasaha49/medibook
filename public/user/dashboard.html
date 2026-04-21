@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBook - Patient Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/index.html" class="logo"><i class="fas fa-heart-pulse"></i> MediBook</a>
+      <div class="nav-actions">
+        <span class="badge" id="userBadge"><i class="fa-solid fa-user"></i> Patient</span>
+        <button id="logoutBtn" class="btn btn-outline"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="grid grid-2">
+        <!-- Find Doctors -->
+        <section class="card panel">
+          <h3><i class="fa-solid fa-magnifying-glass"></i> Find Doctors</h3>
+          <p class="sub">Select a category to browse doctors. Pick a date to see availability, then click “Book Now”.</p>
+
+          <div class="grid" style="gap:12px;">
+            <div>
+              <label>Category</label>
+              <select id="categorySelect" class="input">
+                <option value="">Loading...</option>
+              </select>
+            </div>
+
+            <div class="doctor-grid" id="doctorsGrid"></div>
+
+            <div class="muted small" id="noDoctorsMsg" style="display:none;">
+              No doctors found for this category. Ask admin to add doctors.
+            </div>
+          </div>
+        </section>
+
+        <!-- Book Appointment -->
+        <section class="card panel">
+          <h3><i class="fa-solid fa-calendar-check"></i> Book Appointment</h3>
+          <p class="sub">Pick a date and confirm your booking. Each doctor can accept up to <strong>20 patients per day</strong>.</p>
+          <p><strong>Doctors are available from 5:00 PM to 10:00 PM. </strong></p>
+          <div class="card panel" style="background:white;">
+            <div class="kv">
+              <div class="kv-row"><span>Selected Doctor</span><span id="selectedDoctorLabel">-</span></div>
+              <div class="kv-row"><span>Category</span><span id="selectedDoctorCategory">-</span></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label>Date</label>
+            <input id="dateInput" class="input" type="date" />
+            <div id="capacityHint" class="muted small" style="margin-top:8px;">Select a doctor and date to check availability.</div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label>Preferred Time (optional)</label>
+            <input id="preferredTime" class="input" type="text" placeholder="e.g., 5:30 PM" />
+          </div>
+
+          <div style="margin-top:12px;">
+            <label>Describe your problem (optional, max 300 chars)</label>
+            <textarea id="problemDesc" class="input" rows="4" maxlength="300" placeholder="Ex. Chest pain for the last two days"></textarea>
+            <div class="muted small" id="charCount">0 / 300</div>
+          </div>
+
+          <div class="form-actions" style="margin-top: 14px;">
+            <button id="bookBtn" class="btn btn-primary" type="button" disabled>
+              <i class="fa-solid fa-check"></i> Confirm Booking
+            </button>
+            <span class="muted small">You must be logged in to book.</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Appointment History -->
+      <section class="card panel" style="margin-top: 20px;">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Appointment History</h3>
+        <p class="sub">Your previous bookings.</p>
+
+        <div style="overflow:auto;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Preferred Time</th>
+                <th>Description</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="historyTbody">
+              <tr><td colspan="6" class="muted">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/user-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediBook - Find & Book Trusted Doctors</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0ea5e9; /* Sky Blue */
+            --primary-dark: #0284c7;
+            --secondary-color: #0f172a; /* Dark Navy */
+            --accent-color: #14b8a6; /* Teal */
+            --bg-light: #f0f9ff;
+            --bg-white: #ffffff;
+            --text-dark: #334155;
+            --text-light: #64748b;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Container & Utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-auth {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+
+        /* Mobile Menu Toggle (CSS Only) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        #menu-checkbox {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            padding: 4rem 0 6rem;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+
+        /* Search Box */
+        .search-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 200px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+        }
+
+        .input-wrapper input, .input-wrapper select {
+            width: 100%;
+            padding: 12px 12px 12px 2.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            font-family: inherit;
+            background: white;
+        }
+
+        .input-wrapper input:focus, .input-wrapper select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .search-btn {
+            padding: 12px 30px;
+            height: 47px;
+        }
+
+        /* Specialties Section */
+        .specialties {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .specialty-grid {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+
+        .specialty-card {
+            display: block;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .specialty-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .specialty-icon {
+            width: 60px;
+            height: 60px;
+            background: #e0f2fe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .specialty-card:hover .specialty-icon {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .specialty-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 5rem 0;
+            background: var(--bg-light);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .step-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+            box-shadow: 0 0 0 5px rgba(20, 184, 166, 0.2);
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .step-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Featured Doctors */
+        .featured-doctors {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .doctors-grid {
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid #f1f5f9;
+        }
+
+        .doctor-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .doctor-img-container {
+            height: 250px;
+            background: #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doctor-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Placeholder graphic for doctors since no external images */
+        .doctor-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #cbd5e1;
+            color: #94a3b8;
+            font-size: 4rem;
+        }
+
+        .doctor-info {
+            padding: 1.5rem;
+        }
+
+        .doctor-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            color: var(--secondary-color);
+        }
+
+        .doctor-spec {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .doctor-rating {
+            color: #f59e0b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-rating span {
+            color: var(--text-light);
+            margin-left: 0.25rem;
+        }
+
+        .doctor-card .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Why Choose Us */
+        .why-choose-us {
+            padding: 5rem 0;
+            background: var(--bg-light);
+        }
+
+        .features-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .feature-box {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .feature-box i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-box h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .feature-box p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .testimonial-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .testimonial-card {
+            padding: 2rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .patient-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .patient-avatar {
+            width: 50px;
+            height: 50px;
+            background: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .patient-info h4 {
+            font-size: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .patient-info span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(14, 165, 233, 0.9), rgba(14, 165, 233, 0.9)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 5rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn-white:hover {
+            background: #f8fafc;
+            color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 4rem 0 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about p {
+            color: #94a3b8;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-contact li {
+            color: #94a3b8;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-contact i {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            border-top: 1px solid #1e293b;
+            padding-top: 1.5rem;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                position: relative;
+            }
+
+            .menu-toggle {
+                display: block;
+                color: var(--text-dark);
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem 0;
+                border-top: 1px solid #f1f5f9;
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+                display: none;
+                z-index: 999;
+            }
+
+            /* CSS Only Menu Toggle Logic */
+            #menu-checkbox:checked ~ .nav-menu {
+                display: flex;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .input-group, .search-btn {
+                width: 100%;
+            }
+
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step-item {
+                width: 100%;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <i class="fas fa-heart-pulse"></i> MediBook
+            </a>
+            
+            <!-- Checkbox Hack for Mobile Menu -->
+            <input type="checkbox" id="menu-checkbox">
+            <label for="menu-checkbox" class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link">Home</a></li>
+                <li><a href="/find-doctors.html" class="nav-link">Find Doctors</a></li>
+                <li><a href="#specialties" class="nav-link">Specialties</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li class="mobile-only"><a href="/user/login.html" class="nav-link nav-auth">Login / Sign Up</a></li>
+                <li><a href="/user/dashboard.html" class="btn btn-primary">Book Appointment</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Book Doctor Appointments <span>Online</span></h1>
+                <p>Find trusted doctors, specialists, and clinics in your area. Book appointments instantly without the wait.</p>
+                
+                <form class="search-box" action="/user/dashboard.html" method="get">
+                    <div class="input-group">
+                        <label>Doctor / Specialty</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user-doctor"></i>
+                            <input type="text" name="specialty" placeholder="Ex. Dermatology">
+                        </div>
+                    </div>
+                    
+                    
+                    <button type="submit" class="btn btn-primary search-btn">Search Doctors</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialties Section -->
+    <section id="specialties" class="specialties">
+        <div class="container">
+            <div class="section-header">
+                <h2>Top Specialties</h2>
+                <p>Consult with experts across various medical fields</p>
+            </div>
+            
+            <div class="grid specialty-grid">
+                <!-- Card 1 -->
+                <a class="specialty-card" href="/find-doctors.html?category=Cardiology">
+                    <div class="specialty-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Cardiology</h3>
+                </a>
+                <!-- Card 2 -->
+                <a class="specialty-card" href="/find-doctors.html?category=Dermatology">
+                    <div class="specialty-icon">
+                        <i class="fas fa-allergies"></i>
+                    </div>
+                    <h3>Dermatology</h3>
+                </a>
+                <!-- Card 3 -->
+                <a class="specialty-card" href="/find-doctors.html?category=Pediatrics">
+                    <div class="specialty-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>Pediatrics</h3>
+                </a>
+                <!-- Card 4 -->
+                <a class="specialty-card" href="/find-doctors.html?category=Neurology">
+                    <div class="specialty-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Neurology</h3>
+                </a>
+                <!-- Card 5 -->
+                <a class="specialty-card" href="/find-doctors.html?category=Orthopedics">
+                    <div class="specialty-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <h3>Orthopedics</h3>
+                </a>
+                <!-- Card 6 -->
+                <a class="specialty-card" href="/find-doctors.html?category=General%20Physician">
+                    <div class="specialty-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3>General Physician</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>3 simple steps to better health</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Search Doctor</h3>
+                    <p>Enter specialty to find the best doctors near you.</p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Choose Time Slot</h3>
+                    <p>Select a date that fits your schedule and confirm your booking.</p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-notes-medical"></i>
+                    </div>
+                    <h3>Book Appointment</h3>
+                    <p>Confirm your booking instantly and get ready to visit the doctor.</p>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Visit Doctor</h3>
+                    <p>Visit the doctor at the appointed time and get the care you need.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Doctors Section -->
+    <section id="doctors" class="featured-doctors">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Doctors</h2>
+                <p>Book appointments with highly rated specialists</p>
+            </div>
+
+            <!-- Rendered dynamically from Firestore (no dummy data) -->
+            <div id="featuredDoctorsGrid" class="grid doctors-grid"></div>
+            <p id="featuredDoctorsEmpty" style="text-align:center; color: var(--text-light); margin-top: 1rem; display:none;">No doctors are available right now.</p>
+            <div style="text-align:center; margin-top: 2rem;">
+                <a href="/find-doctors.html" class="btn btn-primary">Find Doctors</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-us">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose MediBook?</h2>
+                <p>We provide the best healthcare experience</p>
+            </div>
+            
+            <div class="grid features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-user-check"></i>
+                    <h3>Verified Doctors</h3>
+                    <p>All doctors are thoroughly vetted and verified for your safety.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Instant Booking</h3>
+                    <p>Book confirmed appointments instantly without calling clinics.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>100% Secure</h3>
+                    <p>Your medical data is encrypted and kept 100% private and secure.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Our support team is available round the clock to assist you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Patients Say</h2>
+                <p>Real reviews from real patients</p>
+            </div>
+            
+            <div class="grid testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"MediBook made it so easy to find a specialist for my knee pain. The booking process was seamless and the doctor was excellent!"</p>
+                    <div class="patient-profile">
+                        <div class="patient-avatar"><i class="fas fa-user"></i></div>
+                        <div class="patient-info">
+                            <h4>Md.Protik</h4>
+                            <span>Patient</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"I love that I can see doctor qualifications before booking. It gives me peace of mind knowing I'm choosing a trusted professional."</p>
+                    <div class="patient-profile">
+                        <div class="patient-avatar"><i class="fas fa-user"></i></div>
+                        <div class="patient-info">
+                            <h4>Dipika Shaha</h4>
+                            <span>Patient</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The interface is very user-friendly. I booked an appointment for my son within minutes. Highly recommended!"</p>
+                    <div class="patient-profile">
+                        <div class="patient-avatar"><i class="fas fa-user"></i></div>
+                        <div class="patient-info">
+                            <h4>Rahim Hasan</h4>
+                            <span>Patient</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Your Health Is Our Priority</h2>
+            <p>Connect with the best healthcare professionals today.</p>
+            <a href="/user/dashboard.html" class="btn btn-white">Book Appointment Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo" style="color: white;">
+                        <i class="fas fa-heart-pulse" style="color: var(--accent-color);"></i> MediBook
+                    </a>
+                    <p>Making healthcare accessible, affordable, and easy for everyone. Book your next doctor visit with confidence.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="/find-doctors.html">Find Doctors</a></li>
+                        <li><a href="#specialties">Specialties</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="/admin/login.html">Admin Login</a></li>
+                        
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 18/F, Bir Uttam Qazi Nuruzzaman Sarak, West Panthapath,Dhaka 1205</li>
+                        <li><i class="fas fa-phone"></i> 01313718687</li>
+                        <li><i class="fas fa-envelope"></i> support@medibook.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 MediBook. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Landing page dynamic rendering (Featured Doctors) -->
+    <script type="module" src="/js/landing.js"></script>
+
+</body>
+</html>

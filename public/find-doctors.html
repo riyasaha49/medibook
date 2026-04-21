@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBook - Find Doctors</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+
+  <style>
+    .filters {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1.6fr 1fr 0.8fr;
+      align-items: end;
+    }
+
+    @media (max-width: 900px) {
+      .filters { grid-template-columns: 1fr; }
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--secondary-color);
+    }
+
+    .availability-pill.available {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .availability-pill.unavailable {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .doctor-actions {
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/index.html" class="logo"><i class="fas fa-heart-pulse"></i> MediBook</a>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="/index.html#specialties"><i class="fa-solid fa-layer-group"></i> Specialties</a>
+        <a class="btn btn-outline btn-sm" href="/user/login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+        <a class="btn btn-primary btn-sm" href="/user/dashboard.html"><i class="fa-solid fa-calendar-check"></i> Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <section class="card panel">
+        <h3><i class="fa-solid fa-magnifying-glass"></i> Find Doctors</h3>
+        <p class="sub">
+          Browse doctors from the database. Availability is based on <strong>daily capacity</strong> (max 20 bookings per doctor per day).
+        </p>
+
+        <div class="filters" style="margin-top: 12px;">
+          <div>
+            <label>Search (Name / Category / Location)</label>
+            <input id="searchInput" class="input" type="text" placeholder="e.g., Dr. Ahmed, Cardiology, Dhaka" />
+          </div>
+          <div>
+            <label>Category</label>
+            <select id="categorySelect" class="input">
+              <option value="">Loading...</option>
+            </select>
+          </div>
+          <div>
+            <label>Date</label>
+            <input id="dateInput" class="input" type="date" />
+          </div>
+        </div>
+
+        <div class="form-actions" style="margin-top: 12px;">
+          <button id="clearBtn" class="btn btn-outline btn-sm" type="button"><i class="fa-solid fa-eraser"></i> Clear</button>
+          <span id="resultsMeta" class="muted small"></span>
+        </div>
+      </section>
+
+      <div style="height: 16px;"></div>
+
+      <section class="card panel">
+        <h3><i class="fa-solid fa-user-doctor"></i> Doctors</h3>
+        <p class="sub" id="listHint">Loading doctors...</p>
+
+        <div class="doctor-grid" id="doctorsGrid"></div>
+        <div class="muted" id="emptyMsg" style="margin-top: 10px; display:none;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/find-doctors.js"></script>
+</body>
+</html>

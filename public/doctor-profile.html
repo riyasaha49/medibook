@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBook - Doctor Profile</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+
+  <style>
+    .profile-header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .profile-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #e2e8f0;
+      flex: 0 0 auto;
+      border: 1px solid #e2e8f0;
+    }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .profile-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--secondary-color);
+    }
+    .pill.available { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .pill.unavailable { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 900px) {
+      .kv-grid { grid-template-columns: 1fr; }
+    }
+    .kv-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 14px;
+      background: white;
+    }
+    .kv-item .k { color: var(--text-light); font-size: 0.9rem; }
+    .kv-item .v { color: var(--secondary-color); font-weight: 800; margin-top: 4px; }
+
+    .tag-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--secondary-color);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/index.html" class="logo"><i class="fas fa-heart-pulse"></i> MediBook</a>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="/find-doctors.html"><i class="fa-solid fa-magnifying-glass"></i> Find Doctors</a>
+        <a class="btn btn-outline btn-sm" href="/user/login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+        <a class="btn btn-primary btn-sm" href="/user/dashboard.html"><i class="fa-solid fa-calendar-check"></i> Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <section class="card panel" id="profilePanel">
+        <h3><i class="fa-solid fa-id-badge"></i> Doctor Profile</h3>
+        <p class="sub" id="profileSub">Loading doctor information...</p>
+
+        <div id="profileBody" style="display:none;">
+          <div class="profile-header">
+            <div class="profile-avatar">
+              <img id="doctorPhoto" src="/assets/default-doctor.svg" alt="Doctor" />
+            </div>
+            <div>
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <h2 id="doctorName" style="margin:0; color:var(--secondary-color);"></h2>
+                <span class="badge" id="doctorCategory" style="background:#eef2ff; color:var(--secondary-color);"></span>
+              </div>
+              <div class="muted" id="doctorLocation" style="margin-top:6px; display:none;"></div>
+
+              <div class="profile-actions">
+                <span id="availabilityPill" class="pill">Checking availability...</span>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <label class="muted small" style="margin:0;">Date</label>
+                  <input id="dateInput" class="input" type="date" style="max-width:180px; padding:10px 12px;" />
+                </div>
+                <a id="bookBtn" class="btn btn-primary btn-sm" href="#">
+                  <i class="fa-solid fa-calendar-plus"></i> Book Appointment
+                </a>
+                <a class="btn btn-outline btn-sm" href="/find-doctors.html"><i class="fa-solid fa-arrow-left"></i> Back</a>
+              </div>
+
+              <div class="muted small" id="capacitySummary" style="margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <hr class="hr" />
+
+          <h3 style="margin-top:0;"><i class="fa-solid fa-user-doctor"></i> About Doctor</h3>
+          <div class="kv-grid" id="detailsGrid"></div>
+
+          <div id="tagsSection" style="margin-top: 14px; display:none;">
+            <h3><i class="fa-solid fa-tags"></i> Services & Languages</h3>
+            <div class="grid grid-2" style="gap:12px;">
+              <div class="card panel" style="background:white;">
+                <div class="muted small" style="margin-bottom:8px;">Services / Tags</div>
+                <div class="tag-row" id="servicesTags"></div>
+              </div>
+              <div class="card panel" style="background:white;">
+                <div class="muted small" style="margin-bottom:8px;">Languages</div>
+                <div class="tag-row" id="languagesTags"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="bioSection" style="margin-top: 14px; display:none;">
+            <h3><i class="fa-solid fa-circle-info"></i> Biography</h3>
+            <div class="card panel" style="background:white;">
+              <div id="doctorBio" class="muted"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="profileError" class="muted" style="display:none; margin-top:12px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/doctor-profile.js"></script>
+</body>
+</html>
